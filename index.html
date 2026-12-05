@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+}
+button {
+  padding: 12px 20px;
+  margin: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+#dice {
+  font-size: 75px;
+  margin: 20px;
+}
+</style>
+</head>
+<body>
+
+<h2>🎲 Dice Roller</h2>
+
+<div id="dice">⚀</div>
+<p id="result">Ready to roll!</p>
+
+<button onclick="rollOne()">Roll One Die</button>
+<button onclick="rollTwo()">Roll Two Dice</button>
+
+<script>
+const faces = ["⚀","⚁","⚂","⚃","⚄","⚅"];
+
+function rollOne() {
+  let a = Math.floor(Math.random() * 6) + 1;
+  document.getElementById("dice").textContent = faces[a-1];
+  document.getElementById("result").textContent = "You rolled " + a + "!";
+}
+
+function rollTwo() {
+  let a = Math.floor(Math.random() * 6) + 1;
+  let b = Math.floor(Math.random() * 6) + 1;
+
+  document.getElementById("dice").textContent = faces[a-1] + " " + faces[b-1];
+  document.getElementById("result").textContent =
+    a + " + " + b + " = " + (a+b);
+}
+</script>
+
+</body>
+</html>
